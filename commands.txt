@@ -1,0 +1,65 @@
+# Start Zookeeper and Kafka in detached mode
+docker-compose up -d
+
+You can check if containers are running:
+
+docker ps
+
+
+docker exec -it kafka-kafka-1 /bin/bash
+
+
+
+1️⃣ Create a topic
+kafka-topics.sh --create --topic hello_world --bootstrap-server localhost:9092 --replication-factor 1 --partitions 1
+
+
+2️⃣ List topics
+kafka-topics.sh --list --bootstrap-server localhost:9092
+
+
+3️⃣ Start a producer
+kafka-console-producer.sh --topic hello_world --bootstrap-server localhost:9092
+
+
+4️⃣ Start a consumer (in another terminal)
+
+Open a new terminal and attach to the Kafka container again:
+
+docker exec -it kafka-kafka-1 /bin/bash
+
+
+Then run:
+
+kafka-console-consumer.sh --topic hello_world --from-beginning --bootstrap-server localhost:9092
+
+
+
+# 1️⃣ Update packages
+sudo apt update
+
+# 2️⃣ Install venv and pip
+sudo apt install python3-venv python3-pip -y
+
+# 3️⃣ Navigate to your Kafka project folder
+cd ~/kafka
+
+# 4️⃣ Create a virtual environment called 'venv'
+python3 -m venv venv
+
+# 5️⃣ Activate the virtual environment
+source venv/bin/activate
+
+# 6️⃣ Upgrade pip inside the virtual environment
+pip install --upgrade pip
+
+# 7️⃣ Install kafka-python inside the virtual environment
+pip install kafka-python
+
+# 8️⃣ Run your producer script
+python producer.py
+
+
+To deactivate the environment when done:
+
+deactivate
